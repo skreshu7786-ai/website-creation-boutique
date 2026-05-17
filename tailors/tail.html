@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine Fit Clothing Boutique</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #000, #111827, #000);
+      padding: 20px 8%;
+      border-bottom: 2px solid gold;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      color: gold;
+      font-size: 32px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: gold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 8%;
+      background: linear-gradient(to bottom, #000, #111827, #000);
+    }
+
+    .hero h2 {
+      font-size: 65px;
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 900px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 22px;
+      color: #ddd;
+    }
+
+    .btn-group {
+      margin-top: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px 35px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-gold {
+      background: gold;
+      color: black;
+    }
+
+    .btn-outline {
+      border: 2px solid gold;
+      color: gold;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .title {
+      text-align: center;
+      color: gold;
+      font-size: 45px;
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 25px;
+      border: 1px solid gold;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: gold;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .service {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #444;
+    }
+
+    .price {
+      color: gold;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      height: 280px;
+      background: linear-gradient(to bottom right, gold, black);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+    }
+
+    form {
+      background: #111827;
+      padding: 40px;
+      border-radius: 25px;
+      border: 1px solid gold;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 15px;
+      background: black;
+      border: 1px solid #555;
+      color: white;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: gold;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .review-card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid gold;
+    }
+
+    .stars {
+      color: gold;
+      margin-bottom: 15px;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .map {
+      background: #111827;
+      height: 350px;
+      border-radius: 20px;
+      border: 1px solid gold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #999;
+      font-size: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid gold;
+    }
+
+    footer h3 {
+      color: gold;
+      margin-bottom: 15px;
+      font-size: 32px;
+    }
+
+    @media(max-width:768px) {
+      .hero h2 {
+        font-size: 42px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div>
+        <h1>SK RAJIYA</h1>
+        <p>Fine Fit Clothing Boutique</p>
+      </div>
+
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Fine Fit Clothing Boutique</h2>
+
+    <p>
+      Complete Tailoring & Designer Boutique for Men, Women & Kids.
+      We specialize in premium stitching, designer blouses, frocks,
+      umbrella dresses, bridal wear, Maggam work, embroidery,
+      sherwanis, suits and all types of fashionable stitching.
+    </p>
+
+    <div class="btn-group">
+      <a href="tel:9502443416" class="btn btn-gold">Call Now</a>
+      <a href="https://wa.me/919502443416" class="btn btn-outline">WhatsApp Booking</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="title">Our Services</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Men's Stitching</h3>
+
+        <div class="service"><span>Shirt Stitching</span><span class="price">₹350 - ₹700</span></div>
+        <div class="service"><span>Pant Stitching</span><span class="price">₹450 - ₹900</span></div>
+        <div class="service"><span>Suit Stitching</span><span class="price">₹2500 - ₹6000</span></div>
+        <div class="service"><span>Sherwani Stitching</span><span class="price">₹4000 - ₹12000</span></div>
+        <div class="service"><span>Blazer Stitching</span><span class="price">₹2500 - ₹7000</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Women's Stitching</h3>
+
+        <div class="service"><span>Designer Blouse</span><span class="price">₹1500 - ₹5000</span></div>
+        <div class="service"><span>Simple Blouse</span><span class="price">₹500 - ₹1200</span></div>
+        <div class="service"><span>Frock Stitching</span><span class="price">₹1000 - ₹3500</span></div>
+        <div class="service"><span>Umbrella Dress</span><span class="price">₹2000 - ₹6000</span></div>
+        <div class="service"><span>Lehenga Stitching</span><span class="price">₹3000 - ₹15000</span></div>
+        <div class="service"><span>Bridal Wear</span><span class="price">₹8000 onwards</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Maggam & Embroidery</h3>
+
+        <div class="service"><span>Maggam Work</span><span class="price">₹2500 onwards</span></div>
+        <div class="service"><span>Aari Work</span><span class="price">₹2000 onwards</span></div>
+        <div class="service"><span>Zari Work</span><span class="price">₹1500 onwards</span></div>
+        <div class="service"><span>Stone Work</span><span class="price">₹1200 onwards</span></div>
+        <div class="service"><span>Sequence Work</span><span class="price">₹1500 onwards</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="title">Boutique Gallery</h2>
+
+    <div class="gallery">
+      
+      <div class="gallery-item">
+        <img src="blouse.jpg" alt="Designer Blouse" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+      <div class="gallery-item"> 
+        <img src="umbrella.jpg" alt="Umbrella Dress" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+      <div class="gallery-item">
+        <img src="lehenga.jpg" alt="Lehenga" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+      <div class="gallery-item">
+        <img src="maggam.jpg" alt="Maggam Work" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+      <div class="gallery-item">
+        <img src="sherwani.jpg" alt="Sherwani" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+      <div class="gallery-item">
+        <img src="partyware.jpg" alt="Party Wear Gown" style="width:100%; height:100%; object-fit:cover; border-radius:25px;">
+      </div>
+
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2 class="title">Online Booking</h2>
+
+    <form>
+      <div class="form-group">
+        <input type="text" placeholder="Your Name" />
+      </div>
+
+      <div class="form-group">
+        <input type="tel" placeholder="Phone Number" />
+      </div>
+
+      <div class="form-group">
+        <select>
+          <option>Select Service</option>
+          <option>Men's Stitching</option>
+          <option>Women's Stitching</option>
+          <option>Maggam Work</option>
+          <option>Embroidery</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <textarea rows="5" placeholder="Describe Your Requirement"></textarea>
+      </div>
+
+      <button class="submit-btn">Book Appointment</button>
+    </form>
+  </section>
+
+  <section id="reviews">
+    <h2 class="title">Customer Reviews</h2>
+
+    <div class="reviews">
+
+      <div class="review-card">
+        <img src="customer1.jpg" alt="Customer Feedback"
+          style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid gold;">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          Perfect fitting and beautiful Maggam work.
+          Highly recommended boutique.
+        </p>
+
+        <br>
+        <h3>Ayesha</h3>
+      </div>
+
+      <div class="review-card">
+        <img src="sherwani.jpg" alt="Customer Feedback"
+          style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid gold;">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          Best stitching quality for men's suits and shirts.
+          Fast delivery and premium finishing.
+        </p>
+
+        <br>
+        <h3>Rahul</h3>
+      </div>
+
+      <div class="review-card">
+        <img src="maggam.jpg" alt="Customer Feedback"
+          style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid gold;">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          Designer blouse stitching was amazing.
+          Excellent embroidery work.
+        </p>
+
+        <br>
+        <h3>Sana</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact-box">
+
+      <div>
+        <h3 style="color:gold; margin-bottom:20px; font-size:30px;">
+          Fine Fit Clothing Boutique
+        </h3>
+
+        <p style="margin-bottom:20px; font-size:20px;">
+          <i class="fa-solid fa-phone"></i>
+          9502443416
+        </p>
+
+        <p style="margin-bottom:20px; font-size:20px;">
+          <i class="fa-brands fa-instagram"></i>
+          @finefitboutique
+        </p>
+
+        <p style="margin-bottom:20px; font-size:20px;">
+          <i class="fa-brands fa-facebook"></i>
+          Fine Fit Boutique
+        </p>
+      </div>
+
+      <div class="map">
+        Google Maps Location Here
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h3>Fine Fit Clothing Boutique</h3>
+
+    <p>
+      Premium Tailoring | Maggam Work | Designer Boutique
+    </p>
+
+    <br>
+
+    <p>
+      © 2026 SK RAJIYA Fine Fit Clothing Boutique.
+      All Rights Reserved.
+    </p>
+  </footer>
+
+</body>
+</html>
